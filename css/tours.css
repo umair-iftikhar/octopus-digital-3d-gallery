@@ -1,0 +1,229 @@
+/* TOURS: the caption, and for stories the strip of steps, the card and the dark picture between two places. */
+
+#tour {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  z-index: 5;
+  width: min(660px, calc(100% - 24px));
+  padding: 22px 26px;
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: 0 6px 28px rgba(12, 33, 56, 0.3);
+  transform: translateX(-50%);
+}
+#tour h2 {
+  margin-bottom: 6px;
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.15;
+}
+#tour p {
+  margin-bottom: 16px;
+  font-size: 18px;
+}
+#tour-voice {
+  gap: 7px;
+}
+#tour-count {
+  margin-left: auto;
+  color: var(--mute);
+}
+
+/* ---------- strip of steps ---------- */
+
+#chain {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  z-index: 5;
+  display: flex;
+  max-width: calc(100% - 24px);
+  margin: 0;
+  padding: 12px 10px 10px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 5px 24px rgba(6, 40, 62, 0.28);
+  list-style: none;
+  transform: translateX(-50%);
+}
+#chain li {
+  position: relative;
+  width: 106px;
+  color: var(--mute);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.15;
+  text-align: center;
+}
+#chain i {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  margin: 0 auto 5px;
+  border-radius: 50%;
+  background: #e8eef3;
+}
+#chain .icon {
+  width: 23px;
+  height: 23px;
+}
+/* line to the step before */
+#chain li + li::before {
+  content: "";
+  position: absolute;
+  top: 19px;
+  right: 50%;
+  width: 100%;
+  height: 4px;
+  background: #e8eef3;
+}
+#chain .done {
+  color: var(--deep);
+}
+#chain .done i {
+  background: #cfe4f1;
+}
+#chain .done + li::before {
+  background: var(--blue);
+}
+#chain .on {
+  color: var(--ink);
+  font-weight: 800;
+}
+#chain .on i {
+  background: var(--deep);
+  box-shadow: 0 0 0 5px #cfe4f1;
+  color: #fff;
+}
+/* a dot that jumps from the last step to this one */
+#chain .on:not(:first-child)::after {
+  content: "";
+  position: absolute;
+  top: 15px;
+  left: -50%;
+  z-index: 2;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--amber);
+  animation: hop 1.5s ease-in-out infinite;
+}
+@keyframes hop {
+  0% {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  20%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(74px);
+  }
+}
+
+/* ---------- card at the side, dark picture ---------- */
+
+#wcard {
+  position: fixed;
+  top: 128px;
+  right: 20px;
+  z-index: 5;
+  width: min(430px, 36vw);
+  height: auto;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 8px 34px rgba(6, 40, 62, 0.4);
+}
+#cut {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  background: var(--deep);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s;
+}
+#cut.on {
+  opacity: 1;
+}
+#cut b {
+  color: #fff;
+  font-size: clamp(28px, 4vw, 46px);
+  font-weight: 850;
+  font-stretch: 115%;
+}
+
+/* ---------- smaller screens ---------- */
+
+@media (max-height: 760px) and (min-width: 901px) {
+  #wcard {
+    width: min(370px, 34vw);
+  }
+}
+@media (max-width: 1000px) {
+  #tour {
+    margin-bottom: 24px;
+  }
+}
+@media (max-width: 900px) {
+  #chain {
+    justify-content: space-between;
+    width: calc(100% - 16px);
+    padding: 9px 6px 7px;
+  }
+  /* only the current step has a name */
+  #chain li {
+    flex: 1;
+    width: auto;
+    font-size: 0;
+  }
+  #chain .on {
+    font-size: 12px;
+  }
+  #chain i {
+    width: 32px;
+    height: 32px;
+  }
+  #chain .icon {
+    width: 18px;
+    height: 18px;
+  }
+  #chain li + li::before {
+    top: 14px;
+  }
+  #chain .on:not(:first-child)::after {
+    display: none;
+  }
+  #wcard {
+    top: 96px;
+    right: 12px;
+    left: 12px;
+    width: calc(100% - 24px);
+    max-width: 380px;
+    margin: 0 auto;
+  }
+}
+@media (max-width: 700px) {
+  #tour {
+    padding: 16px 18px;
+  }
+  #tour p {
+    font-size: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #chain .on:not(:first-child)::after {
+    display: none;
+  }
+  #cut {
+    transition: none;
+  }
+}

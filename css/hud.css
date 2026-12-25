@@ -1,0 +1,590 @@
+/* HUD: everything that lies over the 3D picture while one walks or looks from above. */
+
+/* ---------- main menu at the bottom ---------- */
+
+#dock {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  z-index: 3;
+  display: none;
+  gap: 4px;
+  padding: 7px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 5px 24px rgba(6, 40, 62, 0.28);
+  transform: translateX(-50%);
+}
+:is([data-mode="walk"], [data-mode="3d"], [data-mode="2d"]) #dock {
+  display: flex;
+}
+#dock button {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  align-items: center;
+  justify-content: center;
+  min-width: 88px;
+  min-height: 62px;
+  padding: 8px 6px;
+  border: 0;
+  border-radius: 9px;
+  font-size: 14px;
+}
+#dock button:hover {
+  background: var(--hover);
+}
+#dock .icon {
+  width: 25px;
+  height: 25px;
+  stroke-width: 1.7;
+}
+:is([data-mode="3d"], [data-mode="2d"]) #d-3d {
+  background: var(--deep);
+  color: #fff;
+}
+/* number on a button: open alarms, or things on the list */
+#dock :is(.alert, .has)::before {
+  content: attr(data-n);
+  position: absolute;
+  top: 3px;
+  right: 20px;
+  min-width: 19px;
+  border-radius: 10px;
+  background: var(--deep);
+  color: #fff;
+  font: 700 12px/19px var(--font);
+  text-align: center;
+}
+#dock .alert::before {
+  background: var(--red);
+}
+.locked #dock {
+  opacity: 0.55;
+}
+
+/* ---------- name of the room, and quick buttons for what is near ---------- */
+
+#bar {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 3;
+  display: none;
+  gap: 4px;
+  align-items: stretch;
+}
+:is([data-mode="walk"], [data-mode="3d"], [data-mode="2d"]) #bar {
+  display: flex;
+}
+:is([data-mode="3d"], [data-mode="2d"]) #bar {
+  left: 74px;
+}
+#room {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  min-height: 42px;
+  margin-right: 4px;
+  padding: 0 14px;
+  border-radius: 7px;
+  background: var(--deep);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+#quick {
+  display: none;
+  gap: 5px;
+}
+[data-mode="walk"] #quick {
+  display: flex;
+}
+#quick button {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  height: 42px;
+  min-height: 0;
+  padding: 0 11px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 2px 8px rgba(6, 40, 62, 0.18);
+  font-size: 15px;
+  font-weight: 650;
+}
+#quick button:hover {
+  background: var(--hover);
+}
+#quick kbd {
+  padding: 1px 6px;
+  border: 1px solid #9db3c3;
+  border-radius: 4px;
+  background: #fff;
+  color: #4d6a7e;
+  font: 700 13px var(--font);
+}
+.touch kbd {
+  display: none;
+}
+
+/* ---------- hints while walking ---------- */
+
+/* which keys to use; fades away after a while */
+#keys {
+  position: fixed;
+  left: 50%;
+  bottom: 106px;
+  z-index: 2;
+  display: none;
+  padding: 9px 16px;
+  border-radius: 7px;
+  background: rgba(6, 40, 62, 0.82);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  transition: opacity 0.4s;
+}
+:is([data-mode="walk"], [data-mode="3d"], [data-mode="2d"]) #keys {
+  display: block;
+}
+#keys.seen {
+  opacity: 0;
+  pointer-events: none;
+}
+.touch #keys {
+  width: max-content;
+  max-width: 88vw;
+  text-align: center;
+  white-space: normal;
+}
+.touch:is([data-mode="3d"], [data-mode="2d"]) #keys {
+  display: none;
+}
+
+/* dot in the middle, while the mouse is captured */
+#cross {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  display: none;
+  width: 8px;
+  height: 8px;
+  margin: -4px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 2px rgba(12, 33, 56, 0.55);
+  pointer-events: none;
+}
+.locked #cross {
+  display: block;
+}
+
+/* what a click opens */
+#prompt {
+  position: fixed;
+  left: 50%;
+  bottom: 112px;
+  z-index: 3;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  width: max-content;
+  max-width: 92vw;
+  border-color: #fff;
+  box-shadow: 0 4px 18px rgba(12, 33, 56, 0.3);
+  color: var(--ink);
+  font-size: 18px;
+  transform: translateX(-50%);
+}
+
+/* card with values: beside the mouse (tip), or above the menu for the machine one faces (aim) */
+#tip,
+#aim {
+  position: fixed;
+  z-index: 4;
+  min-width: 190px;
+  padding: 9px 12px;
+  border: 1.5px solid var(--blue);
+  border-radius: 8px;
+  background: #fff;
+  font-size: 14px;
+  pointer-events: none;
+}
+#aim {
+  left: 50%;
+  bottom: 100px;
+  min-width: 270px;
+  transform: translateX(-50%);
+}
+:is(#tip, #aim) .r {
+  padding: 3px 0;
+  border: 0;
+}
+:is(#tip, #aim) h4 {
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  margin: 0 0 4px;
+  color: var(--deep);
+  font-size: 15px;
+}
+
+/* ---------- view from above: camera buttons ---------- */
+
+.tool3d {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 3;
+  display: none;
+  flex-direction: column;
+  gap: 3px;
+  padding: 5px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 2px 8px rgba(6, 74, 112, 0.12);
+}
+:is([data-mode="3d"], [data-mode="2d"]) .tool3d {
+  display: flex;
+}
+.tool3d i {
+  height: 1px;
+  margin: 3px 2px;
+  background: var(--line);
+}
+.tb {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+}
+.tb:hover {
+  background: var(--hover);
+}
+.tb.on {
+  background: var(--deep);
+  color: #fff;
+}
+.tb:is(:hover, :focus-visible)::after {
+  content: attr(data-tip);
+  position: absolute;
+  top: 50%;
+  left: 48px;
+  padding: 5px 9px;
+  border-radius: 5px;
+  background: var(--deep);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+/* ---------- view from above: colours, legend, factory card ---------- */
+
+#ctl,
+#now,
+#legend {
+  position: fixed;
+  z-index: 2;
+  display: none;
+}
+:is([data-mode="3d"], [data-mode="2d"]) :is(#ctl, #legend) {
+  display: flex;
+}
+:is([data-mode="3d"], [data-mode="2d"]) #now {
+  display: block;
+}
+#ctl {
+  top: 12px;
+  right: 12px;
+  gap: 6px;
+}
+#ctl button {
+  min-height: 34px;
+  padding: 6px 12px;
+  border: 1.5px solid var(--blue);
+  border-radius: 7px;
+  color: var(--blue);
+  font-size: 14px;
+}
+#ctl button.on {
+  border-color: var(--deep);
+  background: var(--deep);
+  color: #fff;
+}
+#legend {
+  bottom: 38px;
+  left: 12px;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  max-width: min(320px, 24vw);
+  padding: 7px 13px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.95);
+  font-size: 13px;
+}
+#legend em {
+  color: var(--mute);
+  font-style: normal;
+}
+.dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+  border-radius: 50%;
+}
+#now {
+  top: 62px;
+  right: 12px;
+  width: 270px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.96);
+  font-size: 14px;
+}
+#now h3 {
+  color: #4d6a7e;
+  font-size: 14px;
+  font-weight: 700;
+}
+#now span:not(.pill) {
+  color: var(--mute);
+}
+#now-v {
+  display: block;
+  color: var(--deep);
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.15;
+}
+#now-c {
+  display: flex;
+  gap: 12px;
+  margin: 8px 0 12px;
+  font-weight: 700;
+}
+#now-l button {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 40px;
+  padding: 7px 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  font-size: 14px;
+}
+#now-l b {
+  color: var(--ink);
+}
+#now-l small {
+  font-size: 13px;
+}
+
+/* ---------- labels that float in the 3D picture ---------- */
+
+#labels {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.lbl3d {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  min-height: 0;
+  padding: 3px 9px;
+  border: 1.5px solid var(--blue);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.93);
+  color: var(--deep);
+  font: 700 14px/1.3 var(--font);
+  white-space: nowrap;
+  will-change: transform;
+}
+.lbl3d .icon {
+  width: 18px;
+  height: 18px;
+}
+button.lbl3d {
+  pointer-events: auto;
+}
+button.lbl3d:hover {
+  background: var(--deep);
+  color: #fff;
+}
+.lbl3d.you {
+  border-color: #fff;
+  background: var(--deep);
+  color: #fff;
+}
+/* values of the utilities layer */
+.lbl3d.ut {
+  display: block;
+  border-color: #1d9e75;
+  color: #085041;
+  font-size: 13px;
+}
+.lbl3d.ut b {
+  display: block;
+}
+.lbl3d.warn {
+  border-color: var(--warn);
+  background: #fbf1df;
+  color: #5f420d;
+}
+
+/* ---------- messages ---------- */
+
+#toast {
+  position: fixed;
+  top: 74px;
+  left: 50%;
+  z-index: 9;
+  max-width: min(560px, 92vw);
+  padding: 12px 18px;
+  border-radius: 7px;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 600;
+  transform: translateX(-50%);
+}
+
+/* the visitor's own round with the tablet: list of checkpoints */
+#round {
+  position: fixed;
+  top: 64px;
+  right: 12px;
+  z-index: 3;
+  width: 270px;
+  padding: 14px 16px;
+  border: 2px solid var(--deep);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.97);
+}
+#round b {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 17px;
+}
+#round span {
+  position: relative;
+  display: block;
+  padding: 5px 0 5px 24px;
+}
+#round span::before {
+  content: "";
+  position: absolute;
+  top: 9px;
+  left: 0;
+  width: 13px;
+  height: 13px;
+  border: 2px solid var(--field-line);
+  border-radius: 3px;
+}
+#round span.ok {
+  color: var(--mute);
+  text-decoration: line-through;
+}
+#round span.ok::before {
+  border-color: var(--ok);
+  background: var(--ok);
+}
+#round button {
+  margin-top: 10px;
+}
+
+/* key H hides all of this, for a clean picture */
+.bare :is(.tool3d, #bar, #ctl, #now, #legend, #keys, #cross, #labels, #prompt, #aim) {
+  display: none !important;
+}
+
+/* ---------- smaller screens ---------- */
+
+@media (max-width: 1180px) {
+  #ctl {
+    top: 62px;
+  }
+  #now {
+    top: 108px;
+  }
+}
+@media (max-width: 1000px) {
+  :is([data-mode="3d"], [data-mode="2d"]) #ctl {
+    display: none;
+  }
+  /* room for the label "Unofficial hobby project" */
+  #dock {
+    bottom: 32px;
+  }
+}
+@media (max-width: 900px) {
+  #bar {
+    right: 8px;
+    flex-wrap: wrap;
+  }
+  #round {
+    top: auto;
+    bottom: 12px;
+  }
+  :is([data-mode="3d"], [data-mode="2d"]) :is(#now, #legend) {
+    display: none;
+  }
+  #aim {
+    display: none;
+  }
+}
+@media (max-width: 700px) {
+  #dock {
+    right: 8px;
+    left: 8px;
+    gap: 0;
+    justify-content: space-between;
+    padding: 5px;
+    transform: none;
+  }
+  #dock button {
+    flex: 1;
+    min-width: 0;
+    min-height: 56px;
+    padding: 6px 0;
+    font-size: 12px;
+  }
+  #dock :is(.alert, .has)::before {
+    right: 6px;
+  }
+  #keys {
+    bottom: 122px;
+  }
+  #quick button {
+    gap: 6px;
+    padding: 0 9px;
+    font-size: 13px;
+  }
+}

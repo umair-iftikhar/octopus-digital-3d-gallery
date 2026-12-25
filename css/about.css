@@ -1,0 +1,69 @@
+/* ABOUT: the page to read, without 3D. */
+
+html,
+body {
+  height: auto;
+  overflow: visible;
+  background: #fff;
+}
+header,
+main {
+  padding: 40px max(24px, calc((100% - 760px) / 2));
+}
+header {
+  background: var(--deep);
+  color: #fff;
+}
+h1 {
+  margin-bottom: 18px;
+  font-size: clamp(30px, 5vw, 46px);
+  font-weight: 900;
+  font-stretch: 120%;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+h2 {
+  margin: 34px 0 10px;
+  font-size: 28px;
+  font-weight: 800;
+}
+main h2:first-child {
+  margin-top: 0;
+}
+h3 {
+  font-size: 21px;
+  font-weight: 750;
+}
+p {
+  font-size: 18px;
+}
+a {
+  color: var(--blue);
+  font-weight: 700;
+}
+header a {
+  color: #fff;
+}
+section {
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+}
+section p {
+  margin: 6px 0;
+}
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+nav a {
+  padding: 13px 20px;
+  border-radius: 4px;
+  background: var(--amber);
+  color: var(--ink);
+  text-decoration: none;
+}
+nav a:hover {
+  background: var(--amber-light);
+}

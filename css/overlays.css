@@ -1,0 +1,331 @@
+/* OVERLAYS: start page, map, search, enlarged picture and the notice. */
+
+/* ---------- start page ---------- */
+
+.welcome {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  z-index: 5;
+  display: none;
+  width: min(620px, 100%);
+  padding: 36px 44px calc(34px + env(safe-area-inset-bottom));
+  background: rgba(6, 74, 112, 0.985);
+  color: #fff;
+}
+[data-mode="start"] .welcome {
+  display: block;
+}
+.welcome h1 {
+  margin-bottom: 16px;
+  font-size: clamp(32px, 4.4vw, 50px);
+  font-weight: 900;
+  font-stretch: 125%;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  text-wrap: balance;
+}
+.welcome p {
+  max-width: 48ch;
+  margin-bottom: 22px;
+  font-size: 18px;
+}
+/* until the 3D view is ready the buttons wait */
+body:not(.ready) .welcome .row button {
+  opacity: 0.45;
+  pointer-events: none;
+}
+.welcome .loading {
+  margin: 16px 0 0;
+  font-size: 15px;
+}
+:is(.ready, .failed) .loading {
+  display: none;
+}
+.welcome a {
+  display: inline-block;
+  margin-top: 20px;
+  color: #fff;
+}
+.welcome button {
+  border-color: #fff;
+}
+.welcome .primary {
+  border-color: var(--amber);
+  background: var(--amber);
+  color: var(--ink);
+}
+.welcome .primary:hover {
+  background: var(--amber-light);
+}
+
+/* ---------- map and search ---------- */
+
+.sheet {
+  width: min(820px, 100%);
+  max-height: 100%;
+  padding: 26px 30px;
+  overflow: auto;
+  border-radius: 4px;
+  background: #fff;
+}
+.sheet h2 {
+  font-size: 28px;
+  font-weight: 800;
+}
+
+#map {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(12, 33, 56, 0.6);
+}
+#map .plan {
+  display: block;
+  width: 100%;
+  max-height: 36vh;
+  margin: 14px 0;
+}
+.plan rect {
+  fill: var(--wash);
+  stroke: var(--deep);
+  stroke-width: 0.4;
+}
+.plan text {
+  fill: var(--deep);
+  font: 700 2.2px var(--font);
+  text-anchor: middle;
+  pointer-events: none;
+}
+.plan .gap {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1;
+}
+.plan .rm {
+  cursor: pointer;
+}
+.plan .rm:hover rect {
+  fill: #cfe7f5;
+}
+#dot {
+  fill: var(--red);
+}
+.rooms {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.rooms [aria-current="true"] {
+  background: var(--deep);
+  color: #fff;
+}
+/* a room with small buttons for its demo and video */
+.rrow {
+  display: flex;
+  gap: 5px;
+  min-width: 0;
+}
+.rrow > [data-room] {
+  flex: 1;
+  min-width: 0;
+}
+.mini {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  align-items: center;
+  justify-content: center;
+  min-width: 54px;
+  padding: 4px 7px;
+  border-color: var(--line);
+  font-size: 12px;
+}
+
+#find {
+  position: fixed;
+  inset: 0;
+  z-index: 8;
+  padding: 10vh 16px 16px;
+  background: rgba(6, 30, 46, 0.55);
+}
+#find .sheet {
+  width: min(620px, 100%);
+  margin: auto;
+}
+#find label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+#find-q {
+  font-size: 20px;
+}
+#find-l {
+  max-height: 52vh;
+  margin-top: 10px;
+  overflow: auto;
+}
+#find-l button {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 6px;
+  color: var(--ink);
+}
+#find-l [aria-selected="true"] {
+  background: var(--hover);
+}
+
+/* ---------- enlarged screenshot ---------- */
+
+#zoom {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(6, 20, 32, 0.94);
+}
+#zoom img {
+  max-width: 100%;
+  max-height: 86vh;
+  background: #fff;
+}
+
+/* ---------- notice: personal hobby project ---------- */
+
+#notice {
+  width: min(600px, calc(100vw - 28px));
+  max-height: calc(100dvh - 28px);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  border: 0;
+  border-top: 10px solid var(--amber);
+  background: #fff;
+  box-shadow: 0 24px 80px rgba(3, 20, 33, 0.5);
+  color: var(--ink);
+  font: 500 17px/1.5 var(--font);
+}
+#notice::backdrop {
+  background: rgba(6, 32, 50, 0.74);
+}
+#notice > * {
+  margin: 0 34px;
+}
+#notice h2 {
+  margin-top: 30px;
+  margin-bottom: 14px;
+  font-size: clamp(27px, 4.6vw, 38px);
+  font-weight: 880;
+  font-stretch: 118%;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+#notice p {
+  margin-bottom: 14px;
+}
+#notice .nt-lead {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+#notice ul {
+  padding-left: 20px;
+  color: var(--mute);
+  font-size: 16px;
+}
+#notice li {
+  margin: 5px 0;
+}
+#notice a {
+  color: var(--blue);
+  font-weight: 700;
+}
+.nt-row {
+  padding: 22px 0 30px;
+}
+#nt-ok {
+  min-height: 52px;
+  padding: 0 26px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--deep);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 750;
+}
+#nt-ok:hover {
+  background: var(--blue);
+}
+/* small label that always stays on the screen */
+#nt-tag {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  z-index: 4;
+  min-height: 0;
+  padding: 4px 12px;
+  border: 0;
+  border-radius: 0 6px 0 0;
+  background: rgba(12, 33, 56, 0.72);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 650;
+  line-height: 16px;
+}
+#nt-tag:hover {
+  background: var(--deep);
+}
+[data-mode="start"] #nt-tag {
+  right: 0;
+  left: auto;
+  border-radius: 6px 0 0 0;
+}
+
+/* ---------- smaller screens ---------- */
+
+@media (max-width: 1000px) {
+  #notice > * {
+    margin-right: 22px;
+    margin-left: 22px;
+  }
+  #nt-tag,
+  [data-mode="start"] #nt-tag {
+    right: 0;
+    left: 0;
+    padding: 4px 6px;
+    border-radius: 0;
+    font-size: 12px;
+    text-align: center;
+  }
+  .welcome {
+    margin-bottom: 24px;
+  }
+}
+@media (max-width: 700px) {
+  .welcome {
+    padding: 26px 22px calc(26px + env(safe-area-inset-bottom));
+  }
+  .sheet {
+    padding: 18px;
+  }
+  .rooms {
+    grid-template-columns: 1fr;
+  }
+  #map .plan {
+    max-height: 26vh;
+  }
+}

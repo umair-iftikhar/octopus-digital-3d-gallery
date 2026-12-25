@@ -1,0 +1,183 @@
+/* GAS FIELD: what only the gas field page needs. */
+
+/* ---------- start page ---------- */
+
+#intro {
+  width: min(660px, 100%);
+}
+#i-hello {
+  margin-bottom: 10px;
+  font-size: 19px;
+  font-weight: 700;
+}
+#intro #i-auto {
+  min-height: 22px;
+  margin: 14px 0 0;
+  font-size: 15px;
+}
+#intro p:empty {
+  display: none;
+}
+
+/* ---------- way back to the gallery ---------- */
+
+#home {
+  position: fixed;
+  top: 12px;
+  right: 14px;
+  z-index: 4;
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  min-height: 46px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--amber);
+  box-shadow: 0 3px 14px rgba(6, 40, 62, 0.3);
+  color: var(--ink);
+  font-weight: 750;
+}
+#home:hover {
+  background: var(--amber-light);
+}
+#home kbd {
+  padding: 1px 8px;
+  border-radius: 5px;
+  background: rgba(12, 33, 56, 0.14);
+  color: var(--ink);
+  font-size: 14px;
+}
+
+/* ---------- drone view, buttons, tour ---------- */
+
+.gas[data-mode="3d"] #room {
+  display: none;
+}
+.gas #quick {
+  flex-wrap: wrap;
+}
+.gas #quick button {
+  white-space: nowrap;
+}
+#tour-tag {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 8px;
+  color: var(--mute);
+  font-size: 15px;
+  font-weight: 600;
+}
+#tour-tag:empty {
+  display: none;
+}
+
+/* ---------- panels ---------- */
+
+.stats.three {
+  grid-template-columns: repeat(3, 1fr);
+}
+.three .stat b {
+  font-size: 23px;
+}
+.rl {
+  margin: 0;
+  padding-left: 20px;
+}
+.rl li {
+  margin: 5px 0;
+}
+#gw {
+  max-width: 200px;
+}
+/* a zone with its stations */
+.pl {
+  padding: 14px 0 4px;
+  border-top: 1px solid var(--line);
+}
+#panel-body > .pl {
+  margin-bottom: 10px;
+}
+.plh {
+  margin-bottom: 9px;
+}
+/* one question of a checklist */
+.ci {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-left: 6px solid var(--line);
+}
+#panel-body > .ci {
+  margin-bottom: 9px;
+}
+.ci.bad {
+  border-left-color: var(--red);
+  background: #fdf3f1;
+}
+.ci .note {
+  margin: 2px 0 0;
+}
+.ci .chips {
+  margin-top: 9px;
+}
+/* two answers: fine, or not */
+.yn {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.yn button {
+  min-height: 42px;
+  padding: 8px 14px;
+}
+.yn [aria-pressed="true"] {
+  background: var(--deep);
+  color: #fff;
+}
+.yn button:last-child[aria-pressed="true"] {
+  border-color: var(--red);
+  background: var(--red);
+}
+/* way through an approval: done, now, still to come */
+.path:has(.now, .done) li:not(.done, .now) .icon {
+  background: #9db0be;
+}
+.path .now b {
+  color: var(--blue);
+}
+
+/* ---------- other screens ---------- */
+
+@media (min-width: 1000px) {
+  .gas #tour {
+    width: min(960px, 94vw);
+  }
+}
+@media (max-width: 900px) {
+  /* room for the button to the gallery */
+  .gas #chain {
+    left: 8px;
+    width: calc(100% - 82px);
+    transform: none;
+  }
+}
+@media (max-width: 700px) {
+  #intro .row button {
+    flex: 1 1 44%;
+  }
+  #home {
+    min-height: 42px;
+    padding: 0 12px;
+  }
+  #home span {
+    display: none;
+  }
+  .gas #bar {
+    right: 70px;
+  }
+  .stats.three {
+    grid-template-columns: 1fr 1fr;
+  }
+}
