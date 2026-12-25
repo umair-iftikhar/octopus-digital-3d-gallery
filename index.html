@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data: blob:; font-src data:; media-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Octopus Digital products in 3D: unofficial gallery</title>
+    <meta
+      name="description"
+      content="Walk through a small digital plant and try OmniConnect, OmniOEE, OmniChat, OmniDocs, Digital Log and more. An unofficial hobby project."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Octopus Digital products in 3D: unofficial gallery" />
+    <meta
+      property="og:description"
+      content="Walk through a small digital plant and try OmniConnect, OmniOEE, OmniChat, OmniDocs, Digital Log and more. An unofficial hobby project."
+    />
+    <meta property="og:image" content="assets/preview.jpg" />
+    <meta name="author" content="Umair Iftikhar" />
+    <meta name="theme-color" content="#064a70" />
+    <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="css/font.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/hud.css" />
+    <link rel="stylesheet" href="css/overlays.css" />
+    <link rel="stylesheet" href="css/panel.css" />
+    <link rel="stylesheet" href="css/tours.css" />
+    <noscript>
+      <style>
+        .loading {
+          display: none;
+        }
+      </style>
+    </noscript>
+  </head>
+  <body data-mode="start">
+    <canvas
+      id="view"
+      tabindex="0"
+      aria-label="3D gallery. Walk with W A S D, look with the mouse, press E to open what you face."
+    ></canvas>
+    <div id="cross" aria-hidden="true"></div>
+
+    <div id="bar">
+      <strong id="room"></strong>
+      <span id="quick"></span>
+    </div>
+    <nav class="tool3d" aria-label="View tools">
+      <button type="button" class="tb" data-m="3d" data-ic="orbit" data-tip="3D view of the whole building"></button>
+      <button type="button" class="tb" data-m="2d" data-ic="top" data-tip="Top view (floor plan)"></button>
+      <button type="button" class="tb" data-m="walk" data-ic="walk" data-tip="Walk inside"></button>
+      <i></i>
+      <button type="button" class="tb" data-z=".78" data-ic="zoomIn" data-tip="Zoom in"></button>
+      <button type="button" class="tb" data-z="1.28" data-ic="zoomOut" data-tip="Zoom out"></button>
+      <button type="button" class="tb" data-z="0" data-ic="reset" data-tip="Reset view"></button>
+    </nav>
+    <div id="ctl">
+      <button type="button" data-c="status" class="on">Colour: status</button>
+      <button type="button" data-c="rate">Colour: rate vs normal</button>
+      <button type="button" id="b-lab" class="on" aria-pressed="true">Labels</button>
+      <button type="button" id="b-util" aria-pressed="false">Utilities layer</button>
+    </div>
+    <aside id="now">
+      <h3>Factory now</h3>
+      <b id="now-v"></b>
+      <span>bottles made in the last 5 hours</span>
+      <p id="now-c"></p>
+      <h3>Needs attention</h3>
+      <div id="now-l"></div>
+    </aside>
+    <div id="legend"></div>
+    <div id="labels" aria-hidden="true"></div>
+    <div id="tip" hidden></div>
+    <p id="keys"></p>
+    <nav id="dock" aria-label="Main menu">
+      <button type="button" id="btn-tour2" data-ic="tour"><span>Tours</span></button>
+      <button type="button" id="btn-map" data-ic="rooms"><span>Rooms</span></button>
+      <button type="button" id="d-3d" data-ic="orbit"><span>3D view</span></button>
+      <button type="button" id="b-scen" data-ic="warn"><span>What if?</span></button>
+      <button type="button" id="b-desk" data-ic="heart"><span>My list</span></button>
+      <button type="button" id="b-more" data-ic="more"><span>More</span></button>
+    </nav>
+    <div id="aim" hidden></div>
+    <button type="button" id="prompt" hidden>
+      <kbd>E</kbd>
+      <span id="prompt-text"></span>
+    </button>
+
+    <ol id="chain" hidden aria-label="Where the story is now"></ol>
+    <canvas id="wcard" width="800" height="500" hidden role="img"></canvas>
+    <div id="cut" aria-hidden="true"><b></b></div>
+    <section id="tour" hidden aria-live="polite">
+      <h2 id="tour-title"></h2>
+      <p id="tour-text"></p>
+      <div class="row">
+        <button type="button" class="primary" id="tour-next">Next</button>
+        <button type="button" id="tour-back">Back</button>
+        <button type="button" id="tour-pause">Pause</button>
+        <button type="button" id="tour-voice" class="ico"></button>
+        <button type="button" id="tour-end">Leave</button>
+        <span id="tour-count"></span>
+      </div>
+    </section>
+
+    <main id="start" class="welcome">
+      <h1>
+        Octopus Digital
+        <br />
+        gallery
+      </h1>
+      <p>See Octopus Digital products at work in a small digital plant. A hobby project by Umair Iftikhar.</p>
+      <div id="start-actions" class="row">
+        <button type="button" class="primary" id="btn-role">Show me around</button>
+        <button type="button" id="btn-enter">I will look around myself</button>
+        <button type="button" id="btn-gas">Visit a gas field</button>
+      </div>
+      <p class="loading" role="status">Preparing the 3D view. On slow internet this can take a while.</p>
+      <a href="about.html">About the products and this project</a>
+      <noscript>
+        <p>The 3D view needs JavaScript. The page about the products works without it.</p>
+      </noscript>
+    </main>
+
+    <section id="map" hidden aria-label="Gallery map">
+      <div class="sheet">
+        <h2>Where do you want to go?</h2>
+        <svg class="plan" viewBox="-40 -30 86 72" aria-hidden="true"><circle id="dot" r="1.2" /></svg>
+        <div class="rooms"></div>
+        <button type="button" id="map-close">Close the map</button>
+      </div>
+    </section>
+
+    <div id="round" hidden></div>
+    <div id="toast" hidden role="status"></div>
+    <section id="find" hidden aria-label="Search">
+      <div class="sheet">
+        <label for="find-q">Search the gallery</label>
+        <input type="text" id="find-q" autocomplete="off" placeholder="Pump, 2019, OmniChat, textile" />
+        <div id="find-l" role="listbox" aria-label="Results"></div>
+      </div>
+    </section>
+    <div id="zoom" hidden></div>
+    <div id="print"></div>
+    <div id="panel" hidden tabindex="-1" role="dialog" aria-labelledby="panel-title">
+      <div class="top">
+        <span id="panel-icon"></span>
+        <div>
+          <h2 id="panel-title"></h2>
+          <p id="panel-sub"></p>
+        </div>
+        <button type="button" id="panel-close">Close</button>
+      </div>
+      <div id="panel-body"></div>
+    </div>
+
+    <!-- three.js, and small helpers without 3D -->
+    <script src="lib/three.min.js"></script>
+    <script src="lib/OrbitControls.js"></script>
+    <script src="js/shared/memory.js"></script>
+    <script src="js/shared/icons.js"></script>
+    <script src="js/shared/drawing.js"></script>
+    <script src="js/shared/ui.js"></script>
+    <script src="js/shared/navigation.js"></script>
+    <script src="js/shared/controls.js"></script>
+    <script src="js/shared/page.js"></script>
+    <script src="js/shared/view.js"></script>
+    <script src="js/shared/videos.js"></script>
+    <script src="js/shared/voice.js"></script>
+    <script src="js/shared/tour-player.js"></script>
+    <script src="js/shared/stories.js"></script>
+    <script src="js/shared/board-parts.js"></script>
+    <script src="js/shared/notice.js"></script>
+    <!-- 3D: graphics, people, building blocks -->
+    <script src="js/shared/graphics/materials.js"></script>
+    <script src="js/shared/graphics/static-scene.js"></script>
+    <script src="js/shared/graphics/shapes.js"></script>
+    <script src="js/shared/graphics/renderer.js"></script>
+    <script src="assets/materials.js"></script>
+    <script src="assets/people-bodies.js"></script>
+    <script src="js/shared/people.js"></script>
+    <script src="js/shared/scene-kit.js"></script>
+    <!-- content -->
+    <script src="lib/qrcode.js"></script>
+    <script src="assets/screenshots.js"></script>
+    <script src="assets/photos.js"></script>
+    <script src="assets/site-pictures.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/shared/enquiry.js"></script>
+    <script src="js/shared/field-tours.js"></script>
+    <script src="js/gallery/data/content.js"></script>
+    <script src="js/gallery/data/sites.js"></script>
+    <script src="js/gallery/data/plant.js"></script>
+    <script src="js/gallery/data/dashboards.js"></script>
+    <script src="js/gallery/data/answers.js"></script>
+    <script src="js/gallery/data/product-boards.js"></script>
+    <script src="js/gallery/data/wall-screens.js"></script>
+    <script src="js/gallery/data/tour-stops.js"></script>
+    <!-- the rooms -->
+    <script src="js/gallery/world/gallery-kit.js"></script>
+    <script src="js/gallery/world/shell.js"></script>
+    <script src="js/gallery/world/hall.js"></script>
+    <script src="js/gallery/world/history.js"></script>
+    <script src="js/gallery/world/leadership.js"></script>
+    <script src="js/gallery/world/factory.js"></script>
+    <script src="js/gallery/world/office.js"></script>
+    <script src="js/gallery/world/stories.js"></script>
+    <script src="js/gallery/world/sites.js"></script>
+    <script src="js/gallery/world/digital-log.js"></script>
+    <script src="js/gallery/world/fuel-station.js"></script>
+    <script src="js/gallery/world/twin-lab.js"></script>
+    <script src="js/gallery/world/library.js"></script>
+    <script src="js/gallery/world/hosts.js"></script>
+    <script src="js/gallery/world/building.js"></script>
+    <script src="assets/light-gallery.js"></script>
+    <!-- side panel -->
+    <script src="js/gallery/panels/products.js"></script>
+    <script src="js/gallery/panels/exhibits.js"></script>
+    <script src="js/gallery/panels/round.js"></script>
+    <script src="js/gallery/panels/stories.js"></script>
+    <script src="js/gallery/panels/visit.js"></script>
+    <script src="js/gallery/panels/menus.js"></script>
+    <script src="js/gallery/panels/index.js"></script>
+    <!-- map, tours, sound and app -->
+    <script src="js/gallery/visit.js"></script>
+    <script src="js/gallery/map.js"></script>
+    <script src="js/gallery/overview.js"></script>
+    <script src="js/gallery/search.js"></script>
+    <script src="js/gallery/tours.js"></script>
+    <script src="js/gallery/sound.js"></script>
+    <script src="js/gallery/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data: blob:; font-src data:; media-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Digital gas field in 3D: unofficial Octopus Digital gallery</title>
+    <meta
+      name="description"
+      content="Walk from the wells to the city network and see digital logs, dashboards and AI at work in oil and gas. An unofficial hobby project."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Digital gas field in 3D: unofficial Octopus Digital gallery" />
+    <meta
+      property="og:description"
+      content="Walk from the wells to the city network and see digital logs, dashboards and AI at work in oil and gas. An unofficial hobby project."
+    />
+    <meta property="og:image" content="assets/preview.jpg" />
+    <meta name="author" content="Umair Iftikhar" />
+    <meta name="theme-color" content="#064a70" />
+    <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="css/font.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/hud.css" />
+    <link rel="stylesheet" href="css/overlays.css" />
+    <link rel="stylesheet" href="css/panel.css" />
+    <link rel="stylesheet" href="css/tours.css" />
+    <link rel="stylesheet" href="css/gas-field.css" />
+    <noscript>
+      <style>
+        .loading {
+          display: none;
+        }
+      </style>
+    </noscript>
+  </head>
+  <body class="gas" data-mode="start">
+    <canvas
+      id="view"
+      tabindex="0"
+      aria-label="3D gas field. Walk with W A S D, look with the mouse, press E to open what you face."
+    ></canvas>
+    <div id="cross" aria-hidden="true"></div>
+    <div id="bar">
+      <strong id="room"></strong>
+      <span id="quick"></span>
+    </div>
+    <div id="labels" aria-hidden="true"></div>
+    <div id="tip" hidden></div>
+    <p id="keys"></p>
+    <button type="button" id="home" data-ic="hall">
+      <span>Octopus Digital gallery</span>
+      <kbd>H</kbd>
+    </button>
+    <nav id="dock" aria-label="Main menu">
+      <button type="button" id="g-tours" data-ic="tour"><span>Tours</span></button>
+      <button type="button" id="g-places" data-ic="rooms"><span>Places</span></button>
+      <button type="button" id="g-drone" data-ic="orbit"><span>Drone view</span></button>
+      <button type="button" id="g-what" data-ic="warn"><span>What if?</span></button>
+      <button type="button" id="g-list" data-ic="heart"><span>My list</span></button>
+      <button type="button" id="g-more" data-ic="more"><span>More</span></button>
+    </nav>
+    <button type="button" id="prompt" hidden>
+      <kbd>E</kbd>
+      <span id="prompt-text"></span>
+    </button>
+    <ol id="chain" hidden aria-label="Where the story is now"></ol>
+    <canvas id="wcard" width="800" height="500" hidden role="img"></canvas>
+    <div id="cut" aria-hidden="true"><b></b></div>
+    <section id="tour" hidden aria-live="polite">
+      <div id="tour-tag"></div>
+      <h2 id="tour-title"></h2>
+      <p id="tour-text"></p>
+      <div class="row">
+        <button type="button" class="primary" id="tour-next">Next</button>
+        <button type="button" id="tour-back">Back</button>
+        <button type="button" id="tour-pause">Pause</button>
+        <button type="button" id="tour-open">Try it</button>
+        <button type="button" id="tour-voice" class="ico"></button>
+        <button type="button" id="tour-end">Leave</button>
+        <span id="tour-count"></span>
+      </div>
+    </section>
+    <main id="intro" class="welcome">
+      <p id="i-hello"></p>
+      <h1>
+        From the well
+        <br />
+        to the city
+      </h1>
+      <p>
+        Walk through a gas field and see what Octopus Digital products do at the wells, the pipeline, the plant, the
+        rig, the city network and the head office.
+      </p>
+      <div class="row">
+        <button type="button" class="primary" id="i-tour">Start the tour</button>
+        <button type="button" id="i-walk">Walk on my own</button>
+        <button type="button" id="i-choose">Choose a tour</button>
+      </div>
+      <p id="i-auto"></p>
+      <p class="loading" role="status">Preparing the 3D view. On slow internet this can take a while.</p>
+      <a href="about.html">About the products and this project</a>
+      <noscript>
+        <p>The 3D view needs JavaScript. The page about the products works without it.</p>
+      </noscript>
+    </main>
+    <div id="toast" hidden role="status"></div>
+    <div id="panel" hidden tabindex="-1" role="dialog" aria-labelledby="panel-title">
+      <div class="top">
+        <span id="panel-icon"></span>
+        <div>
+          <h2 id="panel-title"></h2>
+          <p id="panel-sub"></p>
+        </div>
+        <button type="button" id="panel-close">Close</button>
+      </div>
+      <div id="panel-body"></div>
+    </div>
+    <!-- three.js, and small helpers without 3D -->
+    <script src="lib/three.min.js"></script>
+    <script src="lib/OrbitControls.js"></script>
+    <script src="js/shared/memory.js"></script>
+    <script src="js/shared/icons.js"></script>
+    <script src="js/shared/drawing.js"></script>
+    <script src="js/shared/ui.js"></script>
+    <script src="js/shared/navigation.js"></script>
+    <script src="js/shared/controls.js"></script>
+    <script src="js/shared/page.js"></script>
+    <script src="js/shared/view.js"></script>
+    <script src="js/shared/videos.js"></script>
+    <script src="js/shared/voice.js"></script>
+    <script src="js/shared/tour-player.js"></script>
+    <script src="js/shared/stories.js"></script>
+    <script src="js/shared/board-parts.js"></script>
+    <script src="js/shared/notice.js"></script>
+    <!-- 3D: graphics, people, building blocks -->
+    <script src="js/shared/graphics/materials.js"></script>
+    <script src="js/shared/graphics/static-scene.js"></script>
+    <script src="js/shared/graphics/shapes.js"></script>
+    <script src="js/shared/graphics/renderer.js"></script>
+    <script src="assets/materials.js"></script>
+    <script src="assets/people-bodies.js"></script>
+    <script src="js/shared/people.js"></script>
+    <script src="js/shared/scene-kit.js"></script>
+    <!-- content -->
+    <script src="assets/screenshots.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/shared/enquiry.js"></script>
+    <script src="js/shared/field-tours.js"></script>
+    <script src="js/gas/data/simulation.js"></script>
+    <script src="js/gas/data/stations.js"></script>
+    <script src="js/gas/data/checklists.js"></script>
+    <script src="js/gas/data/answers.js"></script>
+    <!-- the gas field -->
+    <script src="js/gas/world/field-kit.js"></script>
+    <script src="js/gas/world/boards.js"></script>
+    <script src="js/gas/world/landscape.js"></script>
+    <script src="js/gas/world/wells.js"></script>
+    <script src="js/gas/world/pipeline.js"></script>
+    <script src="js/gas/world/plant.js"></script>
+    <script src="js/gas/world/rig.js"></script>
+    <script src="js/gas/world/city.js"></script>
+    <script src="js/gas/world/office.js"></script>
+    <script src="js/gas/world/roadside.js"></script>
+    <script src="js/gas/world/field.js"></script>
+    <script src="assets/light-gas-field.js"></script>
+    <!-- side panel, tours and app -->
+    <script src="js/gas/panels/stations.js"></script>
+    <script src="js/gas/panels/checklists.js"></script>
+    <script src="js/gas/panels/menus.js"></script>
+    <script src="js/gas/panels/stories.js"></script>
+    <script src="js/gas/panels/index.js"></script>
+    <script src="js/gas/tours.js"></script>
+    <script src="js/gas/app.js"></script>
+  </body>
+</html>
